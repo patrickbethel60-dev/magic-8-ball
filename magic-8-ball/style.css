@@ -1,0 +1,93 @@
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: black;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 0;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  margin-top: 40px;
+}
+
+input {
+  padding: 10px;
+  width: 250px;
+  border-radius: 6px;
+  border: none;
+  font-size: 16px;
+  margin-bottom: 15px;
+}
+
+/* 3D BALL */
+.ball {
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle at 30% 30%, #333, #000);
+  border-radius: 50%;
+  margin: 20px auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 1s ease;
+  box-shadow: 0 0 40px rgba(0, 150, 255, 0.6);
+}
+
+/* Glow animation */
+.ball.glow {
+  animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 20px rgba(0,150,255,0.5); }
+  to { box-shadow: 0 0 60px rgba(0,150,255,1); }
+}
+
+/* 3D Spin */
+.ball.spin {
+  transform: rotateY(720deg) rotateX(720deg);
+}
+
+.answer {
+  background: #1e3a8a;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 10px;
+  font-size: 16px;
+  opacity: 0;
+  transition: opacity 1s ease-in;
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  background: #0077ff;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  max-height: 150px;
+  overflow-y: auto;
+}
